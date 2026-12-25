@@ -1,3 +1,11 @@
+## AI Development Experience (CodeZero / Code0)
+
+I used CodeZero (`OpenRouter · free`) inside VS Code on `D:\SilentKill` in review-first (`asks first`) mode to audit the completed app:
+
+1. **Architecture & Data Flow Trace** — Traced subscription flow from `client/src/api/subscriptionsApi.js` → `server/src/routes/subscriptionRoutes.js` → controller → Mongoose `Subscription` model and verified alignment of field names, URLs, and error handling.
+2. **Date & Lock-In Edge-Case Audit** — Reviewed `server/src/utils/dateHelpers.js` for timezone and off-by-one risks in `daysUntilLockIn` and urgency calculation.
+3. **Validation & Error Handling Review** — Audited `server/src/middleware/` and controllers for invalid MongoDB ObjectIds, negative costs, unsafe URLs, and proper 400/404 responses.
+4. **Frontend State & Testing Checklist** — Reviewed `KillDrawer.jsx` and `SubscriptionFormModal.jsx` (plus a 18+ item manual test checklist). Confirmed no critical state-reset bugs; noted parent-level error delegation in `KillDrawer` and added a client-side `maxLength={3000}` guard for `cancelScript` in `SubscriptionFormModal.jsx` to match the server limit.
 # SilentKill
 
 **Catch notice-period lock-ins and expiring free trials before recurring charges hit.**
