@@ -1,0 +1,21 @@
+require('dotenv').config();
+
+const app = require('./app');
+const connectDB = require('./config/db');
+
+const PORT = Number(process.env.PORT) || 5000;
+
+const startServer = async () => {
+  try {
+    await connectDB();
+    app.listen(PORT, () => {
+      console.log(`SilentKill API running on http://localhost:${PORT}`);
+      console.log(`Health check: http://localhost:${PORT}/api/health`);
+    });
+  } catch (error) {
+    console.error('Failed to start SilentKill server:', error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
