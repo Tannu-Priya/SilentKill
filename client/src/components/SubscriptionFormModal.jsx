@@ -309,11 +309,12 @@ const SubscriptionFormModal = ({ isOpen, initialData, onClose, onSave, isSubmitt
                 </div>
                 <div className="preview-right">
                   <div className="preview-label">
+                    {preview.isUrgent && <span className="pulse-dot pulse-dot-sm" aria-hidden="true" />}
                     {preview.isUrgent ? 'Urgent Kill Zone (≤ 3d)' : 'Safe Window'}
                   </div>
                   <div
-                    className="preview-date"
-                    style={{ color: preview.isUrgent ? '#fda4af' : 'var(--accent-emerald)' }}
+                    className="preview-date tabular"
+                    style={{ color: preview.isUrgent ? '#fda4af' : '#34d399' }}
                   >
                     {getCountdownLabel(preview.daysUntil, 'active')}
                   </div>

@@ -49,8 +49,11 @@ const FilterBar = ({
               }`}
               onClick={() => onStatusChange(tab.key)}
             >
+              {tab.key === 'urgent' && count > 0 && (
+                <span className="pulse-dot pulse-dot-sm" aria-hidden="true" />
+              )}
               {tab.label}
-              {count !== null && <span className="tab-count">{count}</span>}
+              {count !== null && <span className="tab-count tabular">{count}</span>}
             </button>
           );
         })}
@@ -102,7 +105,7 @@ const FilterBar = ({
           aria-label="Sort subscriptions"
         >
           <option value="lockIn">Soonest Lock-In</option>
-          <option value="cost">Highest Cost</option>
+          <option value="cost">Highest Burn</option>
           <option value="newest">Newest</option>
         </select>
       </div>

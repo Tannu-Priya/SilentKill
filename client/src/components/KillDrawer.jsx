@@ -8,6 +8,7 @@ import {
   getFrictionMeta,
   isSafeHttpUrl,
 } from '../utils/formatters';
+import { downloadLockInIcs } from '../utils/calendar';
 
 const storageKey = (id) => `silentkill_checked_${id}`;
 
@@ -98,10 +99,11 @@ const KillDrawer = ({ subscription, onClose, onEdit, onKill, onDelete, isBusy })
             <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
               <span className={`badge ${frictionMeta.className}`}>{frictionMeta.label}</span>
               <span
-                className={`badge mono ${
+                className={`badge mono tabular ${
                   isKilled ? 'countdown-killed' : isUrgent ? 'countdown-urgent' : 'countdown-safe'
                 }`}
               >
+                {isUrgent && !isKilled && <span className="pulse-dot pulse-dot-sm" aria-hidden="true" />}
                 {getCountdownLabel(subscription.daysUntilLockIn, subscription.status)}
               </span>
             </div>
@@ -166,6 +168,17 @@ const KillDrawer = ({ subscription, onClose, onEdit, onKill, onDelete, isBusy })
             >
               Open Direct Cancellation Portal ↗
             </a>
+          )}
+
+          {!isKilled && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              style={{ width: '100%' }}
+              onClick={() => downloadLockInIcs(subscription)}
+            >
+              Add Lock-In Reminder to Calendar (.ics)
+            </button>
           )}
 
           <div className="drawer-section">
